@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.7.2 – not released yet
+A small fix in the PawPaint plugin (now 0.7.2; the exe offers to install it). The converter itself is unchanged.
+
+- **Roughness and metallic of layers with a blend mode.** A layer that multiplies (or screens, overlays ...) all of its channels in Substance came into PawPaint with only its colour blended that way; its roughness and metallic were laid over what is below instead. PawPaint keeps those channels on Normal unless the import says otherwise, and the plugin now always says so. Layers whose roughness is Normal in Substance (the usual case) were already right. Import your converted folder again to get it; no need to convert again.
+- Checked with PawPaint 1.29.
+
 ## 0.7.1 – 2026-11-27
 Fixes the optional Substance plugin (PawPaint Exporter, now 0.3.0), tested end to end for the first time. If you use it, update it, **export again**, then convert and import again. Nothing changes for conversions without it.
 

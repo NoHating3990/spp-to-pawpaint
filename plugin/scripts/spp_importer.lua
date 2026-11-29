@@ -13,7 +13,7 @@
 --
 -- Unofficial community tool, not made or supported by PawWorks or Adobe.
 
-local IMPORTER_VERSION = "0.7.0"
+local IMPORTER_VERSION = "0.7.2"
 local PENDING_FILE = "scripts/spp_importer_pending.json"
 
 local MESH_SPP, MESH_OWN, MESH_OPEN = 1, 2, 3
@@ -196,16 +196,20 @@ local function buildSpec(dir, manifest, level)
             end
             local parent = nonNull(l.parent)
             if parent then s.parent = newIndex[parent] end -- nil if the folder was left out
+            -- Always a table, even an empty one. Without the key PawPaint keeps
+            -- roughness, metallic and other single-value channels on Normal for a
+            -- layer whose blend mode isn't Normal; with it they follow the layer,
+            -- which is what the converter wrote the layer for (measured: a Multiply
+            -- layer's roughness was laid over instead of multiplied).
+            s.channelOverrides = {}
             local ov = nonNull(l.channelOverrides)
             if type(ov) == "table" then
-                s.channelOverrides = {}
                 for id, e in pairs(ov) do
                     e = nonNull(e)
                     if type(e) == "table" and (state.height or not HEIGHT_CHANNELS[id]) then
                         s.channelOverrides[id] = { blendMode = nonNull(e.blendMode), opacity = nonNull(e.opacity) }
                     end
                 end
-                if next(s.channelOverrides) == nil then s.channelOverrides = nil end
             end
             local ch = nonNull(l.channels)
             if type(ch) == "table" then
