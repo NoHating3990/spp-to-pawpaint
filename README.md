@@ -40,7 +40,8 @@ binary files.
 ## For users
 
 1. **Drag your `.spp` onto `SppToPawPaint.exe`** (or double-click the exe and
-   pick the file). A window shows the progress.
+   pick the file). On Linux, drag it onto the SppToPawPaint desktop icon
+   (see [Linux](#linux)). A window shows the progress.
    - The first time, it offers to **install the PawPaint plugin**: it finds PawPaint through Steam, and never overwrites your own `autoload.lua`.
    - The result is a folder named `<project> (PawPaint import)` next to the `.spp`. That takes a few minutes at 4K (about 6 minutes for a hand-painted character with three texture sets, on a graphics card).
 2. **Open PawPaint** (restart it once after the first install) and go to
@@ -147,8 +148,29 @@ Run it with `--help` for the full list.
 ### Linux
 
 PawPaint has a native Linux version on Steam, and the plugin works in it the
-same way as on Windows. There is no Linux download of the converter yet. Run
-it with Python 3.10 or newer (on Ubuntu and Debian you may need
+same way as on Windows.
+
+**Download (same drag-and-drop workflow as the exe).** Get
+`SppToPawPaint-<version>-linux-x86_64.tar.gz` from this project's Releases
+page (or the *Linux build* workflow's artifacts), unpack it and run
+`./install.sh` once. Nothing else is needed: Python, Tk and every library are
+inside the binary, and it installs for your user only (no root), so it also
+works on immutable distributions (Bazzite, SteamOS, Silverblue). It sets up:
+
+- a **SppToPawPaint icon on the desktop**: drag a `.spp` onto it and the
+  same window as on Windows converts it;
+- `.spp` files **open with SppToPawPaint** on double-click (unless another
+  program already opens them), and it is under *Open With* in every file manager;
+- **right-click › Convert to PawPaint** in Dolphin (KDE), and right-click ›
+  Scripts › Convert to PawPaint in GNOME Files;
+- SppToPawPaint in the application menu, and the `spptopawpaint` command;
+- the PawPaint plugin, found through Steam.
+
+`~/.local/share/SppToPawPaint/uninstall.sh` removes it again. To build the
+download yourself: `./build_linux.sh` (Python 3.10+ with Tk, plus
+`pip install -r converter/requirements.txt pyinstaller`).
+
+**From source.** Run it with Python 3.10 or newer (on Ubuntu and Debian you may need
 `sudo apt install python3-venv` first):
 
 ```sh
@@ -260,6 +282,8 @@ plugin/scripts/
 substance_plugin/
   pawpaint_exporter.py  optional Substance plugin (official API) for exact layers
 build.ps1           builds the exe and the release zip
+build_linux.sh      builds the Linux binary and release tarball
+linux/              Linux installer (desktop launcher, file type, right-click menus)
 release_readme.txt  the 'READ ME FIRST' text that goes into the zip
 ```
 

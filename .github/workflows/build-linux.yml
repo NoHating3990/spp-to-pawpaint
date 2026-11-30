@@ -1,0 +1,42 @@
+name: Linux build
+
+on:
+  push:
+    tags: ["v*", "[0-9]*"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    # an older glibc, so the binary also runs on older distributions
+    runs-on: ubuntu-22.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Tk
+        run: sudo apt-get update && sudo apt-get install -y tk-dev python3-tk
+      - name: Dependencies
+        run: pip install -r converter/requirements.txt pyinstaller
+      - name: Build
+        run: ./build_linux.sh
+      - name: Smoke test
+        run: |
+          ./converter/dist/SppToPawPaint --version
+          ./converter/dist/SppToPawPaint --cli --help > /dev/null
+      - uses: actions/upload-artifact@v4
+        with:
+          name: SppToPawPaint-linux-x86_64
+          path: |
+            release/*.tar.gz
+            release/*.sha256
+      - name: Attach to the release
+        if: startsWith(github.ref, 'refs/tags/')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: |
+            release/*.tar.gz
+            release/*.sha256
